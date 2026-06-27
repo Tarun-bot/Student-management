@@ -7,7 +7,7 @@ Scanner sc=new Scanner(System.in);
         Connection con=DriverManager.getConnection(
         "jdbc:mysql://localhost:3306/studentdb",
         "root",
-        "Tarun9178"
+        "*********"
     );
     Statement stmt=con.createStatement();
     int EXIT=1;
