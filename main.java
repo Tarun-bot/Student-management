@@ -11,7 +11,8 @@ Scanner sc=new Scanner(System.in);
     );
     Statement stmt=con.createStatement();
     int EXIT=1;
-    while(EXIT!=0){
+    System.out.println("Connection established successfully!");
+    while(EXIT==1){
 System.out.println("Enter the work to perform: Insert, Update, Delete, Display");
 
 String choice=sc.nextLine();
@@ -32,7 +33,6 @@ int n=sc.nextInt();
          stmt.executeUpdate(sql);
     }
     }
-
 else if(choice.equalsIgnoreCase("Update")){
     System.out.println("Enter the ID of the student to update:");
     int id=sc.nextInt();
@@ -56,17 +56,19 @@ else if(choice.equalsIgnoreCase("Display")){
     ResultSet rs=stmt.executeQuery("Select * from student");
     while(rs.next()){
         System.out.println("ID: "+rs.getInt(1)+" Name: "+rs.getString(2)+" Age: "+rs.getInt(3));
-    }}
+   
+    }
+}
     choice="";
     System.out.print("TO EXIT PRESS 0 ELSE PRESS 1: ");
+    
 EXIT=sc.nextInt();
+sc.nextLine();
 if(EXIT==0){
     System.out.println("Exiting the program...");
-    break;
+    System.exit(0);
 }
 }
-System.out.println("Connection established successfully!");
-
         } catch (SQLException e) {
             System.out.println("Connection failed: " + e.getMessage());
         }
